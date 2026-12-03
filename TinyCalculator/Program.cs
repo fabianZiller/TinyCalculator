@@ -1,5 +1,7 @@
 ﻿Console.WriteLine("== Tiny Calculator ==");
 
-int a = 17;
-int b = 34;
+Console.Write("Linker Operand: ");
+int a = int.Parse(Console.ReadLine());
+Console.Write("Rechter Operand: ");
+int b = int.Parse(Console.ReadLine());
 Console.WriteLine($"{a} + {b} = {a + b}");
