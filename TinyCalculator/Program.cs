@@ -2,21 +2,24 @@
 
 Console.Write("Linker Operand: ");
 Console.ForegroundColor = ConsoleColor.Green;
-if (!int.TryParse(Console.ReadLine(), out int a))
+if (!int.TryParse(ReadWithColor(), out int a))
 {
-    Console.ResetColor();
     Console.WriteLine("Fehler beim Umwandeln in eine Ganzzahl.");
     return;
 }
-Console.ResetColor();
 
 Console.Write("Rechter Operand: ");
-Console.ForegroundColor = ConsoleColor.Green;
-if (!int.TryParse(Console.ReadLine(), out int b))
+if (!int.TryParse(ReadWithColor(), out int b))
 {
-    Console.ResetColor();
     Console.WriteLine("Fehler beim Umwandeln in eine Ganzzahl.");
     return;
 }
-Console.ResetColor();
 Console.WriteLine($"{a} + {b} = {a + b}");
+
+static string? ReadWithColor()
+{
+    Console.ForegroundColor = ConsoleColor.Green;
+    string? input = Console.ReadLine();
+    Console.ResetColor();
+    return input;
+}
