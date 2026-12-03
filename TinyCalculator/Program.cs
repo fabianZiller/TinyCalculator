@@ -1,7 +1,15 @@
 ﻿Console.WriteLine("== Tiny Calculator ==");
 
 Console.Write("Linker Operand: ");
-int.TryParse(Console.ReadLine(), out int a);
+if (!int.TryParse(Console.ReadLine(), out int a))
+{
+    Console.WriteLine("Fehler beim Umwandeln in eine Ganzzahl.");
+    return;
+}
 Console.Write("Rechter Operand: ");
-int.TryParse(Console.ReadLine(), out int b);
+if (!int.TryParse(Console.ReadLine(), out int b))
+{
+    Console.WriteLine("Fehler beim Umwandeln in eine Ganzzahl.");
+    return;
+}
 Console.WriteLine($"{a} + {b} = {a + b}");
