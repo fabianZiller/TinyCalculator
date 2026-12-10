@@ -1,25 +1,58 @@
-﻿Console.WriteLine("== Tiny Calculator ==");
-
-Console.Write("Linker Operand: ");
-Console.ForegroundColor = ConsoleColor.Green;
-if (!int.TryParse(ReadWithColor(), out int a))
+﻿Console.WriteLine("== TINY Calculator ==");
+Console.Write("Zahl 1: ");
+string? input1;
+double a, b;
+while (true)
 {
-    Console.WriteLine("Fehler beim Umwandeln in eine Ganzzahl.");
-    return;
+    input1 = ReadWithColor();
+    if (!double.TryParse(input1, out a))
+    {
+        ErrorColor();
+        Console.Write("Zahl 1: ");
+    }
+    else
+    {
+        break;
+    }
 }
-
-Console.Write("Rechter Operand: ");
-if (!int.TryParse(ReadWithColor(), out int b))
+Console.Write("Zahl 2: ");
+string? input2;
+while (true)
 {
-    Console.WriteLine("Fehler beim Umwandeln in eine Ganzzahl.");
-    return;
+    input2 = ReadWithColor();
+    if (!double.TryParse(input2, out b))
+    {
+        ErrorColor();
+        Console.Write("Zahl 2: ");
+    }
+    else
+    {
+        break;
+    }
 }
+Console.WriteLine();
 Console.WriteLine($"{a} + {b} = {a + b}");
+Console.WriteLine($"{a} - {b} = {a - b}");
+Console.WriteLine($"{a} * {b} = {a * b}");
+Console.WriteLine($"{a} / {b} = {a / b}");
 
-static string? ReadWithColor()
+
+
+string? ReadWithColor()
 {
-    Console.ForegroundColor = ConsoleColor.Green;
+    Console.ForegroundColor = ConsoleColor.DarkYellow;
     string? input = Console.ReadLine();
     Console.ResetColor();
     return input;
 }
+
+ConsoleColor ErrorColor()
+{
+    ConsoleColor color = ConsoleColor.Red;
+    Console.ForegroundColor = color;
+    Console.WriteLine("Fehler: Bitte gültige Zahl eingeben");
+    Console.ResetColor();
+    return color;
+    
+}
+
