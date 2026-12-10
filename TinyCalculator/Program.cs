@@ -1,4 +1,21 @@
 ﻿Console.WriteLine("== TINY Calculator ==");
+
+Console.Write("Operator eingeben [+ - * /]: ");
+string? op;
+while (true)
+{
+    op = ReadWithColor();
+    if (op == "+" || op == "-" || op == "*" || op == "/")
+    {
+        break;
+    }
+    else
+    {
+        PrintError("Bitte Operator + - * / eingeben");
+        Console.Write("Operator eingeben [+ - * /]: ");
+    }
+}
+
 Console.Write("Zahl 1: ");
 string? input1;
 double a, b;
@@ -7,7 +24,7 @@ while (true)
     input1 = ReadWithColor();
     if (!double.TryParse(input1, out a))
     {
-        ErrorColor();
+        PrintError("Fehler gib eine gueltige Zahl ein");
         Console.Write("Zahl 1: ");
     }
     else
@@ -22,7 +39,12 @@ while (true)
     input2 = ReadWithColor();
     if (!double.TryParse(input2, out b))
     {
-        ErrorColor();
+        PrintError("Fehler gib eine gueltige Zahl ein");
+        Console.Write("Zahl 2: ");
+    }
+    else if(op == "/" && input2 == "0")
+    {
+        PrintError("Divisor darf nicht 0 sein");
         Console.Write("Zahl 2: ");
     }
     else
@@ -31,10 +53,18 @@ while (true)
     }
 }
 Console.WriteLine();
-Console.WriteLine($"{a} + {b} = {a + b}");
-Console.WriteLine($"{a} - {b} = {a - b}");
-Console.WriteLine($"{a} * {b} = {a * b}");
-Console.WriteLine($"{a} / {b} = {a / b}");
+
+
+
+
+double ergebnis = 0;
+if (op == "+") ergebnis = a + b;
+if (op == "-") ergebnis = a - b;
+if (op == "*") ergebnis = a * b;
+if (op == "/") ergebnis = a / b;
+
+Console.WriteLine();
+Console.WriteLine($"{a} {op} {b} = {ergebnis}");
 
 
 
@@ -46,13 +76,10 @@ string? ReadWithColor()
     return input;
 }
 
-ConsoleColor ErrorColor()
+void PrintError(string nachricht)
 {
-    ConsoleColor color = ConsoleColor.Red;
-    Console.ForegroundColor = color;
-    Console.WriteLine("Fehler: Bitte gültige Zahl eingeben");
+    Console.ForegroundColor = ConsoleColor.Red;
+    Console.WriteLine(nachricht);
     Console.ResetColor();
-    return color;
-    
 }
 
