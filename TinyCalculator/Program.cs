@@ -1,11 +1,11 @@
 ﻿Console.WriteLine("== TINY Calculator ==");
 Console.Write("Zahl 1: ");
 string? input1;
-int a, b;
+double a, b;
 while (true)
 {
     input1 = ReadWithColor();
-    if (!int.TryParse(input1, out a))
+    if (!double.TryParse(input1, out a))
     {
         ErrorColor();
         Console.Write("Zahl 1: ");
@@ -20,7 +20,7 @@ string? input2;
 while (true)
 {
     input2 = ReadWithColor();
-    if (!int.TryParse(input2, out b))
+    if (!double.TryParse(input2, out b))
     {
         ErrorColor();
         Console.Write("Zahl 2: ");
@@ -32,6 +32,10 @@ while (true)
 }
 Console.WriteLine();
 Console.WriteLine($"{a} + {b} = {a + b}");
+Console.WriteLine($"{a} - {b} = {a - b}");
+Console.WriteLine($"{a} * {b} = {a * b}");
+Console.WriteLine($"{a} / {b} = {a / b}");
+
 
 
 string? ReadWithColor()
